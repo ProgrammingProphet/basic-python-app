@@ -1,0 +1,19 @@
+version: '3.8'
+
+services:
+  jenkins:
+    build:
+      context: .
+      dockerfile: Dockerfile.jenkins
+    container_name: jenkins-dev
+    user: root
+    ports:
+      - "8080:8080" # For Jenkins UI access
+      - "50000:50000" # For Jenkins agent-to-controller communication
+    volumes:
+      - jenkins_home:/var/jenkins_home
+      # Mount the Docker socket so Jenkins can launch Docker containers (like our Python app)
+      - /var/run/docker.sock:/var/run/docker.sock
+
+volumes:
+  jenkins_home:
